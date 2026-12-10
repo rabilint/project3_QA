@@ -42,14 +42,16 @@ jobs:
 
       - name: Generate Allure Report
         if: always()
-        uses: simple-elf/allure-report-action@v1.7
-        with:
-          allure_results: reports/allure-results
-          allure_history: allure-history
+        run: |
+          if [ -d reports/allure-results ]; then
+            npx --yes allure-commandline generate reports/allure-results -o reports/allure-report --clean
+          fi
 
-      - name: Upload Allure Results Artifact
+      - name: Upload Allure Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: allure-results
-          path: reports/allure-results
+          name: allure-report
+          path: |
+            reports/allure-results
+            reports/allure-report
