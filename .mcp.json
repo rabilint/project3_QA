@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "description": "Інспекція DOM, перевірка стабільних data-test/CSS-локаторів і відлагодження UI у браузері"
+    },
+    "sqlite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sqlite",
+        "--db-path",
+        "./data/qa_demo.db"
+      ],
+      "description": "Перевірка стану тестової бази даних SQLite до та після виконання API/UI-сценаріїв"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "description": "Читання PR, створення issue/bug-звітів і рев'ю змін без збереження токенів у репозиторії"
+    }
+  }
+}

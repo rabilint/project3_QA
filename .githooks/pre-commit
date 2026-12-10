@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+echo "[pre-commit] Running secret guardrail..."
+python .claude/hooks/block_secrets.py --files $STAGED_FILES
+
+PY_FILES=$(echo "$STAGED_FILES" | grep -E '\.py$' || true)
+if [ -n "$PY_FILES" ]; then
+  echo "[pre-commit] Running QA anti-pattern & lint check..."
+  python .claude/hooks/lint_and_check.py --files $PY_FILES
+fi
+
+echo "[pre-commit] Running test & behave verification..."
+python .claude/hooks/verify_tests.py

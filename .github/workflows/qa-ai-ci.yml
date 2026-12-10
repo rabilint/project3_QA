@@ -1,0 +1,55 @@
+name: AI-Native QA Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  guardrails-and-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Security Guardrail (block_secrets.py)
+        run: |
+          python .claude/hooks/block_secrets.py --files tests/ pages/ features/ app/
+
+      - name: Run QA Linter & Anti-Pattern Check (lint_and_check.py)
+        run: |
+          python .claude/hooks/lint_and_check.py --files tests/ pages/ features/
+
+      - name: Run API & UI Autotests (pytest + Allure)
+        run: |
+          pytest --alluredir=reports/allure-results
+
+      - name: Run BDD Scenarios (behave)
+        run: |
+          behave --no-capture
+
+      - name: Generate Allure Report
+        if: always()
+        uses: simple-elf/allure-report-action@v1.7
+        with:
+          allure_results: reports/allure-results
+          allure_history: allure-history
+
+      - name: Upload Allure Results Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: reports/allure-results
