@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Generator
 import os
 import socket
 import threading
+from collections.abc import Generator
 
 import allure
 import pytest
