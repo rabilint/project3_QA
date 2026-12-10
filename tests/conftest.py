@@ -2,16 +2,17 @@
 
 from __future__ import annotations
 
+from collections.abc import Generator
 import os
 import socket
 import threading
-from typing import Generator
 
 import allure
 import pytest
 import requests
 import uvicorn
 from selenium import webdriver
+from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.chrome.options import Options
 
 from app.server import app
@@ -102,7 +103,7 @@ def driver(request: pytest.FixtureRequest) -> Generator[webdriver.Chrome, None, 
                 attachment_type=allure.attachment_type.PNG,
             )
             logger.error("Attached failure screenshot for %s", request.node.name)
-        except Exception as exc:  # pragma: no cover
+        except (WebDriverException, OSError) as exc:  # pragma: no cover
             logger.warning("Failed to capture failure screenshot: %s", exc)
 
     web_driver.quit()

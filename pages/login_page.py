@@ -20,7 +20,7 @@ class LoginPage(BasePage):
     ERROR_MESSAGE = (By.CSS_SELECTOR, '[data-test="error-message"]')
 
     @allure.step("Open Login page")
-    def load(self) -> "LoginPage":
+    def load(self) -> LoginPage:
         self.open("/login")
         return self
 

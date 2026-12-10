@@ -56,7 +56,7 @@ Took 0min 0.033s
 
 **Сценарій А — спроба записати захардкоджений API-ключ у `tests/api/test_bad.py`:**
 ```powershell
-'{"tool_name":"Write","tool_input":{"file_path":"tests/api/test_bad.py","content":"API_KEY = \"sk-proj-fake1234567890abcdef\""}}' | python .claude/hooks/block_secrets.py
+'{"tool_name":"Write","tool_input":{"file_path":"tests/api/test_bad.py","content":"API_KEY = \"sk-proj-<demo-redacted>\""}}' | python .claude/hooks/block_secrets.py
 ```
 **Зафіксований вивід (`EXIT=2` — операцію заблоковано):**
 ```text

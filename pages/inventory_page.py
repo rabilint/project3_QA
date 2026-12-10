@@ -22,7 +22,7 @@ class InventoryPage(BasePage):
     SORT_SELECT = (By.CSS_SELECTOR, '[data-test="sort-select"]')
 
     @allure.step("Open Inventory page")
-    def load(self) -> "InventoryPage":
+    def load(self) -> InventoryPage:
         self.open("/inventory")
         self.find_all_visible(self.INVENTORY_ITEMS)
         return self
